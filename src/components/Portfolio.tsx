@@ -5,13 +5,13 @@ import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Nav } from "@/components/Nav";
 import { SiteEffects } from "@/components/SiteEffects";
 import {
-  builds,
   education,
   experience,
   leadership,
   metrics,
   profile,
-  skills,
+  projects,
+  skillGroups,
   ventures,
 } from "@/data/site";
 
@@ -42,6 +42,7 @@ export function Portfolio() {
           <p className="hero-boot">{profile.location}</p>
           <h1>{profile.name}</h1>
           <p className="recruiter-kicker">{profile.lede}</p>
+          <p>{profile.availability}</p>
 
           <h2>Education</h2>
           {education.map((school) => (
@@ -54,7 +55,11 @@ export function Portfolio() {
           ))}
 
           <h2>Skills</h2>
-          <p>{skills.join(" · ")}</p>
+          {skillGroups.map((group) => (
+            <p key={group.group}>
+              <strong>{group.group}:</strong> {group.items.join(", ")}
+            </p>
+          ))}
 
           <h2>Impact at internships</h2>
           <ul>
@@ -94,13 +99,28 @@ export function Portfolio() {
             </article>
           ))}
 
+          <h2>Projects</h2>
+          {projects.map((project) => (
+            <article className="recruiter-role" key={project.name}>
+              <h3>{project.name}</h3>
+              <p>{project.role}</p>
+              <p>{project.body}</p>
+              <ul>
+                {project.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+
           <h2>Contact</h2>
           <div className="contact-buttons">
             <a className="contact-btn" href={`mailto:${profile.email}`}>
               {profile.email}
-            </a>
-            <a className="contact-btn" href={profile.phoneHref}>
-              {profile.phone}
             </a>
             <a className="contact-btn" href={profile.linkedin}>
               LinkedIn
@@ -125,6 +145,7 @@ export function Portfolio() {
                   <span className="accent">KASIGILA</span>
                 </h1>
                 <p className="hero-subtitle">{profile.lede}</p>
+                <p className="hero-note">{profile.availability}</p>
                 <div className="hero-buttons">
                   <a className="btn btn-primary" href={profile.resume}>
                     Download Resume
@@ -168,11 +189,16 @@ export function Portfolio() {
                 ))}
                 <article className="skill-card">
                   <h3>Technical skills</h3>
-                  <div className="tech-tags">
-                    {skills.map((skill) => (
-                      <span key={skill}>{skill}</span>
-                    ))}
-                  </div>
+                  {skillGroups.map((group) => (
+                    <div className="skill-group" key={group.group}>
+                      <h4>{group.group}</h4>
+                      <div className="tech-tags">
+                        {group.items.map((skill) => (
+                          <span key={skill}>{skill}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </article>
               </div>
             </div>
@@ -201,7 +227,7 @@ export function Portfolio() {
             <div className="container">
               <h2 className="section-title">Work</h2>
               <div className="work-grid">
-                {[...ventures, ...builds].map((item) => (
+                {ventures.map((item) => (
                   <article className="work-card" key={item.name}>
                     <p className="work-kicker">{item.place}</p>
                     <h3>{item.name}</h3>
@@ -215,6 +241,35 @@ export function Portfolio() {
                     >
                       {item.linkLabel}
                     </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="section" id="projects">
+            <div className="container">
+              <h2 className="section-title">Projects</h2>
+              <div className="work-grid">
+                {projects.map((project) => (
+                  <article className="work-card" key={project.name}>
+                    <p className="work-kicker">{project.place}</p>
+                    <h3>{project.name}</h3>
+                    <p className="work-role">{project.role}</p>
+                    <p>{project.body}</p>
+                    <div className="work-links">
+                      {project.links.map((link) => (
+                        <a
+                          className="work-link"
+                          href={link.href}
+                          key={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </div>
@@ -245,9 +300,6 @@ export function Portfolio() {
               <div className="contact-buttons">
                 <a className="contact-btn" href={`mailto:${profile.email}`}>
                   {profile.email}
-                </a>
-                <a className="contact-btn" href={profile.phoneHref}>
-                  {profile.phone}
                 </a>
                 <a className="contact-btn" href={profile.linkedin}>
                   LinkedIn
