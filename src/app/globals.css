@@ -422,6 +422,13 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 .work-link:hover { color: var(--text-primary); }
 
+.work-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: auto; }
+.work-links .work-link { margin-top: 0; }
+
+.skill-group { margin-top: 1rem; }
+.skill-group h4 { margin: 0; font-size: 0.95rem; }
+.skill-group .tech-tags { margin-top: 0.5rem; }
+
 .timeline {
   position: relative;
   padding-left: 1.5rem;
