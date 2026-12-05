@@ -2,12 +2,12 @@ export const profile = {
   name: "Karen Marie Kasigila",
   location: "London, Ontario",
   email: "kkasigil@uwo.ca",
-  phone: "+1-226-386-9241",
-  phoneHref: "tel:+12263869241",
-  linkedin: "https://www.linkedin.com/in/karen-marie-kasigila-443b73242",
+  linkedin: "https://www.linkedin.com/in/karenmariekasigila",
   github: "https://github.com/kasigila",
   resume: "/Karen_Marie_Kasigila_Resume.pdf",
-  lede: "Director and partner at Africa Climate Finance and Mbeya Avocados. Search Product Tester at Google.",
+  lede: "Master of Data Analytics candidate at Western University, in the Finance, Banking and Insurance stream. Search Product Tester at Google, with data experience across banking, health, and climate finance.",
+  availability:
+    "Available for a Summer 2027 co-op or internship (May to August 2027), and for full-time roles starting May 2027, in Canada.",
 };
 
 export const metrics = [
@@ -40,45 +40,94 @@ export const ventures = [
   },
 ];
 
-export const builds = [
+export const projects = [
   {
-    name: "Concilio Connect",
-    role: "J.P. Morgan Data for Good · 2nd place winner",
-    href: "https://dallas-zip-insight-map.vercel.app",
-    linkLabel: "Open the map",
-    place: "Dallas · April 2025",
-    body: "A map of Dallas ZIP codes, colored by median income. Click a ZIP code for population, ethnicity, education, housing, and which assistance programs are flagged there.",
+    name: "VitaConnect",
+    role: "Remote diagnostics prototype · Python, Flask",
+    place: "ImaraCare",
+    body: "Getting a health assessment can mean a long trip to the nearest clinic. VitaConnect is a remote diagnostics prototype: a simulated device sends in vital-sign readings, and a rule-based symptom triage engine sorts each case into emergency, urgent, routine, or self-care, then points people to clinics and telemedicine options.",
+    links: [
+      { label: "Live demo", href: "https://kasigila.github.io/VitaConnectProject/" },
+      { label: "Code on GitHub", href: "https://github.com/kasigila/VitaConnectProject" },
+    ],
   },
   {
-    name: "Concilio Compass Connect",
-    role: "Client tracker · same hackathon",
-    href: "https://concilio-compass-connect.vercel.app",
-    linkLabel: "Open the tracker",
-    place: "The Concilio · Dallas",
-    body: "A client list for The Concilio. Staff search by name or ZIP code, then filter by the help someone needs and how to reach them.",
+    name: "Credit Risk Scorecard",
+    role: "Credit risk modelling · Python, SQL, scikit-learn",
+    place: "Banking analytics",
+    body: "Lenders need a consistent, explainable way to judge loan applications. I built a bank-style scorecard on public loan data: SQL analysis of the portfolio first, then a logistic regression default model, with a cutoff trade-off analysis showing what each approval threshold gains and costs.",
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/kasigila/credit-risk-scorecard" },
+    ],
+  },
+  {
+    name: "Trajectory",
+    role: "Forecasting app · TypeScript",
+    place: "Personal project",
+    body: "Most body-weight forecasts hand you one static number. Trajectory is a browser-only app that implements the published Hall dynamic model, so the forecast responds to the inputs and everything stays on the user's own device.",
+    links: [
+      { label: "Open the app", href: "https://kasigila.github.io/trajectory/" },
+      { label: "Code on GitHub", href: "https://github.com/kasigila/trajectory" },
+    ],
+  },
+  {
+    name: "Compass Connect",
+    role: "J.P. Morgan Data for Good · 2nd place",
+    place: "Dallas · April 2025",
+    body: "The Concilio in Dallas needed to see where need is concentrated and keep track of the clients it serves. Our hackathon team built a geospatial dashboard of Dallas ZIP codes, coloured by income and assistance needs, and Compass Connect, a client platform for The Concilio's staff.",
+    links: [
+      { label: "Open the map", href: "https://dallas-zip-insight-map.vercel.app" },
+      { label: "Open the tracker", href: "https://concilio-compass-connect.vercel.app" },
+    ],
   },
 ];
 
 export const leadership = [
   {
-    title: "Director & partner",
+    title: "Onyx Scholar",
+    org: "Onyx Initiative",
+    when: "Nov 2026 - Present",
+    where: "Toronto, Ontario",
+    points: [
+      "Selected for the Onyx Scholars Program, which supports Black Canadian post-secondary students and recent graduates launching corporate careers, with coaching, mentorship, and networking.",
+    ],
+  },
+  {
+    title: "Director & Partner, Director of Data Science",
     org: "Africa Climate Finance",
     when: "Current",
     where: "Tanzania",
     points: [
-      "Direct the firm with my partners. We train communities, lend, and prepare climate projects for funding.",
+      "Direct the firm with my partners. I lead the data work, financial modelling, and risk analysis behind our funding proposals, and we run financial literacy training in the communities we work with.",
     ],
     href: "https://climatefinance.co.tz",
   },
   {
-    title: "Director & partner",
-    org: "Mbeya Avocados",
+    title: "Founder",
+    org: "KasiTech and ImaraCare",
     when: "Current",
-    where: "Rungwe, Mbeya",
+    where: "London, Ontario",
     points: [
-      "Direct the company. We buy avocados from smallholders around Mount Rungwe.",
+      "Founded KasiTech, my technology venture, and ImaraCare, the remote diagnostics platform behind the VitaConnect prototype.",
     ],
-    href: "https://mbeyaavocados.co.tz",
+  },
+  {
+    title: "PR Chair",
+    org: "Black Student Christian Forum",
+    when: "Andrews University",
+    where: "Berrien Springs, Michigan",
+    points: [
+      "Ran public relations for the forum, a student community at Andrews.",
+    ],
+  },
+  {
+    title: "Student Mentor",
+    org: "Andrews University",
+    when: "Andrews University",
+    where: "Berrien Springs, Michigan",
+    points: [
+      "Mentored fellow students at Andrews alongside my studies.",
+    ],
   },
 ];
 
@@ -86,56 +135,64 @@ export const experience = [
   {
     title: "Search Product Tester",
     org: "Google",
-    when: "Jun 2026 – present",
+    when: "Jun 2026 - Present",
     where: "Mountain View, California",
     points: [
-      "Test pre-release Google Search and AI products and write up what is working, what is not, and whether the results are relevant.",
-      "Review AI-generated answers and new machine-learning features for accuracy, and for whether people can use them.",
-      "Work with product, engineering, and UX on beta tests.",
+      "Test pre-release Search and AI products for usability before they ship.",
+      "Analyse AI output quality, and work with product and UX teams on what the testing turns up.",
     ],
   },
   {
     title: "Data Scientist Intern",
     org: "Ifakara Health Institute",
-    when: "Jun 2025 – Aug 2025",
+    when: "Jun 2025 - Aug 2025",
     where: "Dar es Salaam, Tanzania",
     points: [
-      "Analyzed national malaria and community-health data in Python, SQL, and Pandas to find high-risk zones.",
+      "Analysed malaria and community-health data in Python, SQL, and Pandas.",
       "Built dashboards that improved monitoring and reporting accuracy by 25%.",
-      "Presented the findings to research and policy teams.",
     ],
   },
   {
-    title: "Data for Good Hackathon (2nd Place Winner)",
+    title: "Data for Good Hackathon (2nd Place)",
     org: "J.P. Morgan Chase & Co.",
     when: "Apr 2025",
     where: "Dallas, Texas",
     points: [
-      "Built Concilio Connect, a map of Dallas ZIP codes, and Concilio Compass Connect, a client tracker for The Concilio. 2nd place winner.",
+      "Finished second with a team building tools for The Concilio, a Dallas nonprofit.",
+      "Built a geospatial dashboard (React, Node.js, Mapbox) and the Compass Connect client platform.",
     ],
     href: "https://dallas-zip-insight-map.vercel.app",
   },
   {
     title: "Climate Finance Strategist Intern",
     org: "Sustainable Solutions for Africa",
-    when: "Jun 2024 – Aug 2024",
+    when: "Jun 2024 - Aug 2024",
     where: "Lomé, Togo",
     points: [
-      "Led the design of Namibia’s Climate Finance Strategy and lined it up with UN SDG targets.",
-      "Built the financial models in Excel and Python. Allocation accuracy went up 25%.",
-      "Senior policymakers used the reports and presentations.",
+      "Led design work on Namibia's Climate Finance Strategy.",
+      "Built financial models in Excel and Python that increased accuracy by 25%, and senior policymakers adopted the reports.",
     ],
   },
   {
     title: "Data Scientist Intern",
     org: "NMB Bank Plc",
-    when: "May 2023 – Aug 2023",
+    when: "May 2023 - Aug 2023",
     where: "Dar es Salaam, Tanzania",
     points: [
-      "Automated credit-risk reporting in Python and SQL. Reports took 20% less time to produce.",
-      "Built models for how likely a loan was to default. SME lending used them.",
-      "Built Tableau dashboards so management could track the portfolio.",
+      "Automated credit-risk pipelines in Python and SQL, cutting report time by 20%.",
+      "Built loan-default predictive models for SME lending and Tableau dashboards for the portfolio.",
     ],
+  },
+  {
+    title: "Director & Partner, Director of Data Science",
+    org: "Africa Climate Finance",
+    when: "Ongoing",
+    where: "Tanzania",
+    points: [
+      "Do the financial modelling and risk work behind the firm's funding proposals.",
+      "Run financial literacy training with the communities the firm works with.",
+    ],
+    href: "https://climatefinance.co.tz",
   },
 ];
 
@@ -156,19 +213,19 @@ export const education = [
   },
 ];
 
-export const skills = [
-  "Python",
-  "SQL",
-  "Pandas",
-  "NumPy",
-  "scikit-learn",
-  "Tableau",
-  "Power BI",
-  "Matplotlib",
-  "Excel",
-  "MySQL",
-  "Flask",
-  "Firebase",
-  "Git",
-  "Figma",
+export const skillGroups = [
+  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript"] },
+  {
+    group: "Analysis and ML",
+    items: [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Predictive modelling",
+      "Statistical analysis",
+      "A/B testing",
+    ],
+  },
+  { group: "Visualisation", items: ["Tableau", "Power BI", "Matplotlib"] },
+  { group: "Tools", items: ["Excel", "Flask", "Git", "Figma", "MySQL"] },
 ];
